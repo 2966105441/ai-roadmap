@@ -1,0 +1,12 @@
+nums = [3,1,4,1,5]
+nums.append(9)
+print(f"加9     {nums}")
+nums.insert(1,8)
+print(f"下标1插8  {nums}")
+nums.remove(1)
+print(f"删第一个1 {nums}")
+sum = nums.pop()
+print(f"弹出{sum},剩{nums}")
+print(f"8在不在  {8 in nums}")
+nums.sort()
+print(f"升序   {nums}")
