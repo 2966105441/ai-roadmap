@@ -17,6 +17,11 @@ URL_STREAM = "http://127.0.0.1:8000/chat_stream"
 URL_EXTRACT = "http://127.0.0.1:8000/extract"
 MAX_MSGS = 7                       # system + 3 轮对话（每轮 2 条）
 
+SHOTS = [                          # few-shot 例子：一句人话 → 一份 JSON
+    ("明天交周报", '{"title": "明天交周报", "due": "2026-11-28", "done": false}'),
+    ("下周准备组会", '{"title": "下周准备组会", "due": "2026-12-04", "done": false}'),
+]
+
 
 class ChatSession:
     def __init__(self, file: str, temperature: float = 0.7,
@@ -88,7 +93,11 @@ def parse_json(raw: str) -> dict:
     return json.loads(raw[start:end + 1])
 
 
-def extract(text: str) -> dict:
-    """让模型把一句话抽成待办，返回干净的字典（不走历史，一次一单）"""
-    resp = requests.post(URL_EXTRACT, json={"text": text}, timeout=10)
+def extract(text: str, shots: list | None = None) -> dict:
+    """让模型把一句话抽成待办。shots 是 few-shot 例子：[(问, 答), ...]"""
+    msgs = []
+    for q, a in shots or []:
+        msgs += [{"role": "user", "content": q}, {"role": "assistant", "content": a}]
+    msgs.append({"role": "user", "content": text})
+    resp = requests.post(URL_EXTRACT, json={"messages": msgs}, timeout=10)
     return parse_json(resp.json()["choices"][0]["message"]["content"])

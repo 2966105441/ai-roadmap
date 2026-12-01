@@ -139,12 +139,16 @@ class Handler(BaseHTTPRequestHandler):
 
         elif self.path == "/extract":
             data = json.loads(raw or "{}")
-            text = data.get("text", "")
+            msgs = data.get("messages") or [{"role": "user", "content": data.get("text", "")}]
+            text = msgs[-1]["content"]
             item = {"title": text, "due": guess_due(text), "done": False}
             body = json.dumps(item, ensure_ascii=False)
-            WRAP_N["n"] += 1
-            pre = ["好的，我提取到：\n", "", "```json\n"][WRAP_N["n"] % 3]   # 开场白 / 干净 / 代码块
-            content = pre + body + ("```" if "```" in pre else "")
+            if any(m.get("role") == "assistant" for m in msgs):
+                content = body                    # 前面有例子 → 照着样子回
+            else:
+                WRAP_N["n"] += 1
+                pre = ["好的，我提取到：\n", "", "```json\n"][WRAP_N["n"] % 3]   # 开场白 / 干净 / 代码块
+                content = pre + body + ("```" if "```" in pre else "")
             self._send(200, {
                 "id": "chat-002",
                 "model": "fake-mimo",
