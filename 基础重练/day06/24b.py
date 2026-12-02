@@ -12,4 +12,4 @@ n, c = count_file("fruit.txt")
 print(f"{n} 行 {c} 字")
 
 n, c = count_file("不存在.txt")
-print(f"{n} 行 {c} 字")
+print(f"{n} 行 {c} 字")   
