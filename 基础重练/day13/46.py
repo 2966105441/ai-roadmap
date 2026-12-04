@@ -1,0 +1,11 @@
+import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument("--add",nargs=2,metavar=("名称","金额"))
+parser.add_argument("--list",action="store_true")
+parser.add_argument("--total",action="store_true")
+parser.add_argument("--file",default="账本.txt")
+args = parser.parse_args()
+print(args)
+print(args.add)
+print(args.list)
+print(args.file)
