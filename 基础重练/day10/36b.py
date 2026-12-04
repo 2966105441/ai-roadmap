@@ -24,4 +24,7 @@ class Ledger:
 
 l = Ledger("账本.txt")
 l.load()
+l.add("打车", 15)
+l.save()
 print(l.total())
+
