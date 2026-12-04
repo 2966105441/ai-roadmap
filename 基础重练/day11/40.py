@@ -43,7 +43,7 @@ if args.add:
     l.save()
 if args.list:
     for name,money in l.rows:
-        print(f"{name} {money}")
+        print(f"{name},{money}")
 if args.total:
     print("合计",l.total())
 
