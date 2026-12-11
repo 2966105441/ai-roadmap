@@ -17,3 +17,8 @@ chat*.json
 第[23][0-9]天/*.json
 # Day 031 起：llm-chat 里 --session 生成的存档也全是运行产物
 llm-chat/*.json
+
+# Day 018 起：账本是运行产物，每跑一次金额就变；.bak 是保险副本
+账本*.txt
+账本*.json
+*.bak
